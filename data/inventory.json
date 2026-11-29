@@ -1,0 +1,82 @@
+[
+  {
+    "id": "inv1",
+    "name": "Chawal (Rice - Basmati)",
+    "keywords": ["chawal", "rice", "basmati", "tandul", "biyyam", "arisi", "akki"],
+    "stock": 4,
+    "unit": "kg",
+    "threshold": 10,
+    "pricePerUnit": 85,
+    "category": "Grains"
+  },
+  {
+    "id": "inv2",
+    "name": "Atta (Wheat Flour - Aashirvaad)",
+    "keywords": ["atta", "wheat", "flour", "godhuma", "godhumai", "godhi"],
+    "stock": 25,
+    "unit": "kg",
+    "threshold": 15,
+    "pricePerUnit": 45,
+    "category": "Flour"
+  },
+  {
+    "id": "inv3",
+    "name": "Toor Dal (Arhar)",
+    "keywords": ["dal", "daal", "toor", "arhar", "kandi pappu", "thuvaram paruppu", "thogari bele"],
+    "stock": 3,
+    "unit": "kg",
+    "threshold": 8,
+    "pricePerUnit": 160,
+    "category": "Pulses"
+  },
+  {
+    "id": "inv4",
+    "name": "Fortune Mustard Oil 1L",
+    "keywords": ["tel", "oil", "mustard oil", "sarson", "ennai", "yenne", "noonai"],
+    "stock": 2,
+    "unit": "bottles",
+    "threshold": 6,
+    "pricePerUnit": 140,
+    "category": "Edible Oils"
+  },
+  {
+    "id": "inv5",
+    "name": "Madhur Sugar (Cheeni)",
+    "keywords": ["sugar", "cheeni", "shakkar", "panchadara", "sakkarai", "sakkare"],
+    "stock": 5,
+    "unit": "kg",
+    "threshold": 12,
+    "pricePerUnit": 44,
+    "category": "Essentials"
+  },
+  {
+    "id": "inv6",
+    "name": "Tata Salt 1kg",
+    "keywords": ["namak", "salt", "uppu"],
+    "stock": 18,
+    "unit": "packs",
+    "threshold": 10,
+    "pricePerUnit": 28,
+    "category": "Essentials"
+  },
+  {
+    "id": "inv7",
+    "name": "Maggi 2-Min Noodles 70g",
+    "keywords": ["maggi", "noodles"],
+    "stock": 24,
+    "unit": "packs",
+    "threshold": 12,
+    "pricePerUnit": 14,
+    "category": "Packaged Food"
+  },
+  {
+    "id": "inv8",
+    "name": "Amul Butter 100g",
+    "keywords": ["butter", "makhan", "vennai", "benne"],
+    "stock": 4,
+    "unit": "packs",
+    "threshold": 6,
+    "pricePerUnit": 56,
+    "category": "Dairy"
+  }
+]

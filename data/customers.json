@@ -1,0 +1,111 @@
+[
+  {
+    "id": "c1",
+    "name": "Ramesh",
+    "fullName": "Ramesh Kumar",
+    "phone": "+91 98765 43210",
+    "balance": 420,
+    "lastUpdated": "2026-11-29T10:15:00Z",
+    "history": [
+      {
+        "id": "tx1",
+        "type": "credit",
+        "amount": 250,
+        "note": "Rice & Sugar",
+        "timestamp": "2026-11-27T16:20:00Z"
+      },
+      {
+        "id": "tx2",
+        "type": "credit",
+        "amount": 170,
+        "note": "Cooking Oil",
+        "timestamp": "2026-11-28T18:45:00Z"
+      }
+    ]
+  },
+  {
+    "id": "c2",
+    "name": "Suresh",
+    "fullName": "Suresh Sharma",
+    "phone": "+91 98111 22334",
+    "balance": 180,
+    "lastUpdated": "2026-11-29T08:30:00Z",
+    "history": [
+      {
+        "id": "tx3",
+        "type": "credit",
+        "amount": 180,
+        "note": "Dairy & Bread",
+        "timestamp": "2026-11-29T08:30:00Z"
+      }
+    ]
+  },
+  {
+    "id": "c3",
+    "name": "Priya",
+    "fullName": "Priya Patel",
+    "phone": "+91 98450 99887",
+    "balance": 650,
+    "lastUpdated": "2026-11-28T19:00:00Z",
+    "history": [
+      {
+        "id": "tx4",
+        "type": "credit",
+        "amount": 650,
+        "note": "Monthly ration partial",
+        "timestamp": "2026-11-28T19:00:00Z"
+      }
+    ]
+  },
+  {
+    "id": "c4",
+    "name": "Sunita",
+    "fullName": "Sunita Verma",
+    "phone": "+91 99220 11445",
+    "balance": 0,
+    "lastUpdated": "2026-11-29T09:40:00Z",
+    "history": [
+      {
+        "id": "tx5",
+        "type": "payment",
+        "amount": 350,
+        "note": "Full payment via UPI",
+        "timestamp": "2026-11-29T09:40:00Z"
+      }
+    ]
+  },
+  {
+    "id": "c5",
+    "name": "Vikram",
+    "fullName": "Vikram Singh",
+    "phone": "+91 97654 32190",
+    "balance": 1150,
+    "lastUpdated": "2026-11-26T20:10:00Z",
+    "history": [
+      {
+        "id": "tx6",
+        "type": "credit",
+        "amount": 1150,
+        "note": "Festive sweets & dry fruits",
+        "timestamp": "2026-11-26T20:10:00Z"
+      }
+    ]
+  },
+  {
+    "id": "c6",
+    "name": "Anita",
+    "fullName": "Anita Devi",
+    "phone": "+91 99887 76655",
+    "balance": 320,
+    "lastUpdated": "2026-11-28T11:00:00Z",
+    "history": [
+      {
+        "id": "tx7",
+        "type": "credit",
+        "amount": 320,
+        "note": "Spices & Tea",
+        "timestamp": "2026-11-28T11:00:00Z"
+      }
+    ]
+  }
+]

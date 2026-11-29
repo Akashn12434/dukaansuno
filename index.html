@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>DukaanSuno - Voice-First AI Assistant for India's Small Shops</title>
+  <meta name="description" content="Manage Kirana udhaar, customer balances, daily sales, and inventory entirely by voice. Built for Bharat.">
+  
+  <!-- Modern Typography: Outfit & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Header Bar -->
+  <header class="app-header">
+    <div class="header-container">
+      <div class="brand-group">
+        <div class="brand-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
+            <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+            <line x1="12" x2="12" y1="19" y2="22"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title-row">
+            <h1 class="brand-title">DukaanSuno</h1>
+            <span class="bharat-badge">🇮🇳 Bharat</span>
+          </div>
+          <p class="brand-sub">Voice-First Business Assistant for Small Shops</p>
+        </div>
+      </div>
+
+      <div class="header-right">
+        <!-- Shop Name Badge -->
+        <button class="shop-badge" id="editShopBtn" title="Click to rename shop">
+          <span class="shop-icon">🏪</span>
+          <span id="shopNameHeader">Sharma Kirana Store</span>
+          <span class="edit-icon">✏️</span>
+        </button>
+
+        <!-- Language Selector -->
+        <div class="language-dropdown-wrapper">
+          <select id="languageSelect" class="language-select" aria-label="Select Voice Language">
+            <option value="hi-IN" selected>🇮🇳 हिंदी (Hindi / Hinglish)</option>
+            <option value="en-IN">🇮🇳 Indian English</option>
+            <option value="te-IN">🇮🇳 తెలుగు (Telugu)</option>
+            <option value="ta-IN">🇮🇳 தமிழ் (Tamil)</option>
+            <option value="kn-IN">🇮🇳 ಕನ್ನಡ (Kannada)</option>
+          </select>
+        </div>
+
+        <!-- Soundbox Status & Test -->
+        <div class="soundbox-controls">
+          <button id="soundboxToggleBtn" class="pill-btn active" title="Toggle audio announcements">
+            <span class="status-indicator online"></span> Soundbox: ON
+          </button>
+          <button id="testSoundboxBtn" class="pill-btn test-btn" title="Test soundbox chime & voice">
+            🔔 Test Chime
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main App Layout -->
+  <main class="main-content">
+    <div class="app-grid">
+      
+      <!-- Center Left: Voice Interaction Console -->
+      <section class="voice-console-card">
+        <div class="console-header">
+          <span class="console-tag">VOICE CONSOLE</span>
+          <span class="zero-key-tag">⚡ 100% Offline • Zero API Key Required</span>
+        </div>
+
+        <!-- Mic & Waveform Area -->
+        <div class="mic-stage">
+          <div class="mic-halo-container">
+            <div class="mic-wave-ring ring-3"></div>
+            <div class="mic-wave-ring ring-2"></div>
+            <div class="mic-wave-ring ring-1"></div>
+            
+            <button id="micButton" class="mic-circle-btn" aria-label="Tap to speak">
+              <svg class="mic-icon" width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
+                <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                <line x1="12" x2="12" y1="19" y2="22"/>
+              </svg>
+            </button>
+          </div>
+
+          <p id="micStatusText" class="mic-status-label">Mic dabayein aur boliye (Tap to speak)</p>
+
+          <!-- Simulated Live Audio Waveform Bars -->
+          <div class="voice-wave-container" id="voiceWaveContainer">
+            <span class="wave-bar"></span>
+            <span class="wave-bar"></span>
+            <span class="wave-bar"></span>
+            <span class="wave-bar"></span>
+            <span class="wave-bar"></span>
+            <span class="wave-bar"></span>
+            <span class="wave-bar"></span>
+            <span class="wave-bar"></span>
+            <span class="wave-bar"></span>
+          </div>
+
+          <!-- Live Speech Bubble -->
+          <div class="live-transcript-box">
+            <span class="quote-mark">“</span>
+            <p id="liveVoiceTranscript" class="live-transcript-text">Tap mic to speak, or click any sample below...</p>
+            <span class="quote-mark">”</span>
+          </div>
+        </div>
+
+        <!-- Action / Parsing Feedback Card -->
+        <div id="lastActionCard" class="action-card">
+          <div class="action-card-header">
+            <span class="action-card-title">Last Recognized Action</span>
+            <span id="actionIntentBadge" class="intent-badge record_credit">CREDIT</span>
+          </div>
+          <p id="actionSpeechText" class="action-speech">"Ramesh ke account mein 280 udhaar add kar do"</p>
+          <div class="action-card-footer">
+            <span class="footer-label">Parsed Details:</span>
+            <strong id="actionDetailText" class="footer-val">Ramesh • ₹280</strong>
+          </div>
+        </div>
+
+        <!-- Quick Evaluator Voice Chips (One-Tap Speech Testing) -->
+        <div class="quick-chips-wrapper">
+          <div class="chips-label-row">
+            <span class="chips-title">💡 One-Click Voice Tests (Try these directly):</span>
+            <span class="chips-hint">Simulates real shop voice input</span>
+          </div>
+          <div class="voice-chips-grid">
+            <button class="voice-chip" data-phrase="Ramesh ke account mein 280 rupaye udhaar add kar do">
+              <span class="chip-emoji">📝</span>
+              <span>"Ramesh ke account mein ₹280 udhaar add kar do"</span>
+            </button>
+            <button class="voice-chip" data-phrase="Ramesh par kitna udhaar baaki hai?">
+              <span class="chip-emoji">🔍</span>
+              <span>"Ramesh par kitna udhaar baaki hai?"</span>
+            </button>
+            <button class="voice-chip" data-phrase="Aaj ki total sales kitni hui?">
+              <span class="chip-emoji">📊</span>
+              <span>"Aaj ki total sales kitni hui?"</span>
+            </button>
+            <button class="voice-chip" data-phrase="Chawal ka stock kam ho raha hai">
+              <span class="chip-emoji">🌾</span>
+              <span>"Chawal ka stock kam ho raha hai"</span>
+            </button>
+            <button class="voice-chip" data-phrase="Priya ne 200 rupaye jama kiye">
+              <span class="chip-emoji">💵</span>
+              <span>"Priya ne 200 rupaye jama kiye"</span>
+            </button>
+            <button class="voice-chip" data-phrase="Atta kitna bacha hai?">
+              <span class="chip-emoji">📦</span>
+              <span>"Atta kitna bacha hai?"</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Center Right: Shop Counter Dashboard -->
+      <section class="dashboard-card">
+        
+        <!-- Soundbox Hardware Visualizer Card -->
+        <div class="soundbox-widget" id="soundboxWidget">
+          <div class="soundbox-inner">
+            <div class="soundbox-speaker-grille">
+              <div class="grille-dot"></div><div class="grille-dot"></div><div class="grille-dot"></div>
+              <div class="grille-dot"></div><div class="grille-dot"></div><div class="grille-dot"></div>
+              <div class="grille-dot"></div><div class="grille-dot"></div><div class="grille-dot"></div>
+            </div>
+            <div class="soundbox-info">
+              <div class="soundbox-title-row">
+                <span class="soundbox-led"></span>
+                <span class="soundbox-device-name">DukaanSuno Smart Soundbox</span>
+                <span class="soundbox-status-pill">Active</span>
+              </div>
+              <p id="soundboxSpeechText" class="soundbox-speech-bubble">"Ready for transactions"</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Top KPI Metrics -->
+        <div class="kpi-grid">
+          <div class="kpi-card sales-kpi">
+            <span class="kpi-title">Aaj Ki Sales</span>
+            <div class="kpi-val" id="kpiSales">₹4,850</div>
+            <span class="kpi-sub">Total revenue today</span>
+          </div>
+
+          <div class="kpi-card credit-kpi">
+            <span class="kpi-title">Aaj Ka Udhaar</span>
+            <div class="kpi-val" id="kpiCredit">₹1,200</div>
+            <span class="kpi-sub">New voice credit</span>
+          </div>
+
+          <div class="kpi-card debt-kpi">
+            <span class="kpi-title">Kul Baki Khata</span>
+            <div class="kpi-val" id="kpiOutstanding">₹2,720</div>
+            <span class="kpi-sub">Total credit across all</span>
+          </div>
+        </div>
+
+        <!-- Dashboard Navigation Tabs -->
+        <div class="dashboard-tabs">
+          <button class="nav-tab active" data-tab="khata">
+            <span class="tab-icon">📖</span> Udhaar Khata (Customer Ledger)
+          </button>
+          <button class="nav-tab" data-tab="inventory">
+            <span class="tab-icon">📦</span> Stock & Restock
+            <span class="tab-badge" id="lowStockBadge">4</span>
+          </button>
+          <button class="nav-tab" data-tab="sales">
+            <span class="tab-icon">📈</span> Daily Summary
+          </button>
+        </div>
+
+        <!-- Tab 1: Customers Ledger Panel -->
+        <div class="tab-panel active" id="khataPanel">
+          <div class="panel-header">
+            <div>
+              <h3 class="panel-heading">Grahak Udhaar Khata (Customer Ledger)</h3>
+              <p class="panel-sub">Tap mic and speak customer name + amount to record instantly</p>
+            </div>
+            <button class="btn-primary" id="quickAddBtn">+ Naya Grahak</button>
+          </div>
+          <div class="customers-list-scroll" id="customersList">
+            <!-- Rendered dynamically -->
+          </div>
+        </div>
+
+        <!-- Tab 2: Inventory Panel -->
+        <div class="tab-panel" id="inventoryPanel">
+          <div class="panel-header">
+            <div>
+              <h3 class="panel-heading">Inventory & Stock Health</h3>
+              <p class="panel-sub">Items below reorder limit trigger automatic low-stock voice alerts</p>
+            </div>
+          </div>
+          <div class="inventory-grid" id="inventoryList">
+            <!-- Rendered dynamically -->
+          </div>
+        </div>
+
+        <!-- Tab 3: Daily Summary Panel -->
+        <div class="tab-panel" id="salesPanel">
+          <div class="panel-header">
+            <div>
+              <h3 class="panel-heading">Today's Sales & Cash Flow Summary</h3>
+              <p class="panel-sub">Generated from voice entries & payments recorded today</p>
+            </div>
+          </div>
+          <div id="salesBreakdownContainer">
+            <!-- Rendered dynamically -->
+          </div>
+        </div>
+
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Floating 1-Tap Undo Notification Banner -->
+  <aside class="undo-floating-banner" id="undoBanner" aria-live="polite">
+    <div class="undo-inner">
+      <span class="undo-icon">⚡</span>
+      <div class="undo-message-group">
+        <span class="undo-title">Transaction Logged</span>
+        <span id="undoText" class="undo-sub">Ramesh: ₹280 Udhaar added</span>
+      </div>
+      <button id="undoBtn" class="undo-action-btn">
+        ↩️ Undo Entry <span id="undoCountdown">(12s)</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Global Toast Notification -->
+  <div id="toast" class="toast" role="status"></div>
+
+  <!-- Footer Info -->
+  <footer class="app-footer">
+    <div class="footer-container">
+      <p class="footer-text">
+        <strong>DukaanSuno</strong> — Built for Bharat • Scaler x WhisperFlow Challenge (Round 2 Prototype) • Hands-Free Kirana Assistant
+      </p>
+      <div class="footer-links">
+        <a href="pitch-deck/pitch-deck.html" target="_blank" class="footer-link">📑 Pitch Deck</a>
+        <a href="demo/DEMO_SCRIPT.md" target="_blank" class="footer-link">🎬 Demo Script</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="soundbox.js"></script>
+  <script src="nlp.js"></script>
+  <script src="speech.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
