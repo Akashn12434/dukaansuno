@@ -8,7 +8,7 @@ class SpeechController {
   constructor() {
     this.recognition = null;
     this.isListening = false;
-    this.currentLanguage = 'hi-IN';
+    this.currentLanguage = 'en-IN';
     this.onResultCallback = null;
     this.onErrorCallback = null;
     this.onStateChangeCallback = null;
@@ -107,7 +107,7 @@ class SpeechController {
 
     try {
       this.interimTranscript = '';
-      this.updateTranscriptUI('Suniye... Bol rahe hain...');
+      this.updateTranscriptUI('Listening... Speak now...');
       this.recognition.lang = this.currentLanguage;
       this.recognition.start();
     } catch (e) {
@@ -147,8 +147,8 @@ class SpeechController {
 
     if (micStatus) {
       micStatus.textContent = isListening 
-        ? 'DukaanSuno sun raha hai... (Listening)' 
-        : 'Mic dabayein aur boliye (Tap to speak)';
+        ? 'DukaanSuno is listening... (Speak now)' 
+        : 'Tap to speak (English / Hindi supported)';
     }
 
     if (waveContainer) {

@@ -45,8 +45,8 @@
         <!-- Language Selector -->
         <div class="language-dropdown-wrapper">
           <select id="languageSelect" class="language-select" aria-label="Select Voice Language">
-            <option value="hi-IN" selected>🇮🇳 हिंदी (Hindi / Hinglish)</option>
-            <option value="en-IN">🇮🇳 Indian English</option>
+            <option value="en-IN" selected>🇮🇳 English (Indian English - Default)</option>
+            <option value="hi-IN">🇮🇳 हिंदी (Hindi / Hinglish)</option>
             <option value="te-IN">🇮🇳 తెలుగు (Telugu)</option>
             <option value="ta-IN">🇮🇳 தமிழ் (Tamil)</option>
             <option value="kn-IN">🇮🇳 ಕನ್ನಡ (Kannada)</option>
@@ -74,7 +74,7 @@
       <section class="voice-console-card">
         <div class="console-header">
           <span class="console-tag">VOICE CONSOLE</span>
-          <span class="zero-key-tag">⚡ 100% Offline • Zero API Key Required</span>
+          <span class="zero-key-tag">⚡ Zero Secret Keys • WhisperFlow & Edge STT</span>
         </div>
 
         <!-- Mic & Waveform Area -->
@@ -93,7 +93,7 @@
             </button>
           </div>
 
-          <p id="micStatusText" class="mic-status-label">Mic dabayein aur boliye (Tap to speak)</p>
+          <p id="micStatusText" class="mic-status-label">Tap to speak (English / Hindi supported)</p>
 
           <!-- Simulated Live Audio Waveform Bars -->
           <div class="voice-wave-container" id="voiceWaveContainer">
@@ -122,7 +122,7 @@
             <span class="action-card-title">Last Recognized Action</span>
             <span id="actionIntentBadge" class="intent-badge record_credit">CREDIT</span>
           </div>
-          <p id="actionSpeechText" class="action-speech">"Ramesh ke account mein 280 udhaar add kar do"</p>
+          <p id="actionSpeechText" class="action-speech">"Add 280 credit to Ramesh's account"</p>
           <div class="action-card-footer">
             <span class="footer-label">Parsed Details:</span>
             <strong id="actionDetailText" class="footer-val">Ramesh • ₹280</strong>
@@ -132,12 +132,42 @@
         <!-- Quick Evaluator Voice Chips (One-Tap Speech Testing) -->
         <div class="quick-chips-wrapper">
           <div class="chips-label-row">
-            <span class="chips-title">💡 One-Click Voice Tests (Try these directly):</span>
-            <span class="chips-hint">Simulates real shop voice input</span>
+            <span class="chips-title">💡 One-Click Voice Tests (English Top Priority):</span>
+            <span class="chips-hint">Click any chip to simulate live speech</span>
           </div>
           <div class="voice-chips-grid">
-            <button class="voice-chip" data-phrase="Ramesh ke account mein 280 rupaye udhaar add kar do">
+            <button class="voice-chip" data-phrase="Add 280 rupees credit to Ramesh's account">
               <span class="chip-emoji">📝</span>
+              <span>"Add ₹280 credit to Ramesh's account"</span>
+            </button>
+            <button class="voice-chip" data-phrase="How much balance does Ramesh owe?">
+              <span class="chip-emoji">🔍</span>
+              <span>"How much balance does Ramesh owe?"</span>
+            </button>
+            <button class="voice-chip" data-phrase="What are today's total sales?">
+              <span class="chip-emoji">📊</span>
+              <span>"What are today's total sales?"</span>
+            </button>
+            <button class="voice-chip" data-phrase="Rice stock is running low">
+              <span class="chip-emoji">🌾</span>
+              <span>"Rice stock is running low"</span>
+            </button>
+            <button class="voice-chip" data-phrase="Priya paid 200 rupees">
+              <span class="chip-emoji">💵</span>
+              <span>"Priya paid 200 rupees"</span>
+            </button>
+            <button class="voice-chip" data-phrase="How much wheat flour is in stock?">
+              <span class="chip-emoji">📦</span>
+              <span>"How much wheat flour is in stock?"</span>
+            </button>
+          </div>
+
+          <div class="chips-label-row secondary-chips-row" style="margin-top: 14px;">
+            <span class="chips-title" style="font-size: 0.78rem; opacity: 0.85;">🇮🇳 Hindi / Hinglish Samples (Multi-lingual test):</span>
+          </div>
+          <div class="voice-chips-grid secondary-chips-grid">
+            <button class="voice-chip" data-phrase="Ramesh ke account mein 280 rupaye udhaar add kar do">
+              <span class="chip-emoji">🇮🇳</span>
               <span>"Ramesh ke account mein ₹280 udhaar add kar do"</span>
             </button>
             <button class="voice-chip" data-phrase="Ramesh par kitna udhaar baaki hai?">
@@ -145,20 +175,8 @@
               <span>"Ramesh par kitna udhaar baaki hai?"</span>
             </button>
             <button class="voice-chip" data-phrase="Aaj ki total sales kitni hui?">
-              <span class="chip-emoji">📊</span>
+              <span class="chip-emoji">📈</span>
               <span>"Aaj ki total sales kitni hui?"</span>
-            </button>
-            <button class="voice-chip" data-phrase="Chawal ka stock kam ho raha hai">
-              <span class="chip-emoji">🌾</span>
-              <span>"Chawal ka stock kam ho raha hai"</span>
-            </button>
-            <button class="voice-chip" data-phrase="Priya ne 200 rupaye jama kiye">
-              <span class="chip-emoji">💵</span>
-              <span>"Priya ne 200 rupaye jama kiye"</span>
-            </button>
-            <button class="voice-chip" data-phrase="Atta kitna bacha hai?">
-              <span class="chip-emoji">📦</span>
-              <span>"Atta kitna bacha hai?"</span>
             </button>
           </div>
         </div>
@@ -189,28 +207,28 @@
         <!-- Top KPI Metrics -->
         <div class="kpi-grid">
           <div class="kpi-card sales-kpi">
-            <span class="kpi-title">Aaj Ki Sales</span>
+            <span class="kpi-title">Today's Sales</span>
             <div class="kpi-val" id="kpiSales">₹4,850</div>
-            <span class="kpi-sub">Total revenue today</span>
+            <span class="kpi-sub">Total revenue today (Aaj Ki Sales)</span>
           </div>
 
           <div class="kpi-card credit-kpi">
-            <span class="kpi-title">Aaj Ka Udhaar</span>
+            <span class="kpi-title">Today's Credit</span>
             <div class="kpi-val" id="kpiCredit">₹1,200</div>
-            <span class="kpi-sub">New voice credit</span>
+            <span class="kpi-sub">New voice credit (Aaj Ka Udhaar)</span>
           </div>
 
           <div class="kpi-card debt-kpi">
-            <span class="kpi-title">Kul Baki Khata</span>
+            <span class="kpi-title">Total Outstanding</span>
             <div class="kpi-val" id="kpiOutstanding">₹2,720</div>
-            <span class="kpi-sub">Total credit across all</span>
+            <span class="kpi-sub">Active customer debt (Kul Khata)</span>
           </div>
         </div>
 
         <!-- Dashboard Navigation Tabs -->
         <div class="dashboard-tabs">
           <button class="nav-tab active" data-tab="khata">
-            <span class="tab-icon">📖</span> Udhaar Khata (Customer Ledger)
+            <span class="tab-icon">📖</span> Customer Ledger (Khata)
           </button>
           <button class="nav-tab" data-tab="inventory">
             <span class="tab-icon">📦</span> Stock & Restock
@@ -225,10 +243,10 @@
         <div class="tab-panel active" id="khataPanel">
           <div class="panel-header">
             <div>
-              <h3 class="panel-heading">Grahak Udhaar Khata (Customer Ledger)</h3>
+              <h3 class="panel-heading">Customer Credit Ledger (Udhaar Khata)</h3>
               <p class="panel-sub">Tap mic and speak customer name + amount to record instantly</p>
             </div>
-            <button class="btn-primary" id="quickAddBtn">+ Naya Grahak</button>
+            <button class="btn-primary" id="quickAddBtn">+ Add Customer</button>
           </div>
           <div class="customers-list-scroll" id="customersList">
             <!-- Rendered dynamically -->

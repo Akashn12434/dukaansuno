@@ -9,7 +9,7 @@ class SoundboxEngine {
     this.audioCtx = null;
     this.speechSynth = window.speechSynthesis;
     this.soundboxEnabled = true;
-    this.selectedLanguage = 'hi-IN';
+    this.selectedLanguage = 'en-IN';
     this.indianVoices = [];
     this.initVoices();
   }
@@ -178,11 +178,18 @@ class SoundboxEngine {
   /**
    * Soundbox complete transaction announcement (Soundbox chime + Voice confirmation)
    */
-  announceTransaction(customerName, amount, newBalance, type = 'credit', lang = 'hi-IN') {
+  announceTransaction(customerName, amount, newBalance, type = 'credit', lang = 'en-IN') {
     this.playChime('success');
     let message = '';
 
-    if (lang.startsWith('hi')) {
+    if (lang.startsWith('en')) {
+      // English top priority
+      if (type === 'credit') {
+        message = `Added ₹${amount} credit to ${customerName}. Total balance is ₹${newBalance}.`;
+      } else {
+        message = `Received ₹${amount} payment from ${customerName}. Balance is ₹${newBalance}.`;
+      }
+    } else if (lang.startsWith('hi')) {
       if (type === 'credit') {
         message = `${customerName} ke account mein ₹${amount} udhaar add kar diya gaya hai. Ab kul udhaar ₹${newBalance} hai.`;
       } else {
@@ -195,7 +202,7 @@ class SoundboxEngine {
     } else if (lang.startsWith('kn')) {
       message = `${customerName} khaatege ₹${amount} serisalagide. Baaki ₹${newBalance}.`;
     } else {
-      // English default
+      // Default fallback
       if (type === 'credit') {
         message = `Added ₹${amount} credit to ${customerName}. Total balance is ₹${newBalance}.`;
       } else {

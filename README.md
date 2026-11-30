@@ -39,37 +39,45 @@ Open your browser and navigate to:
 
 ## 🚀 Local Run (Without Docker)
 
-If you prefer running with Node.js directly:
+If you prefer running directly with Python:
 
 ```bash
 cd dukaansuno
-npm install
-npm start
+pip install -r requirements.txt
+python main.py
 ```
 App will be live at `http://localhost:3000`.
 
 ---
 
-## 🗣️ Voice Commands Supported
+## 🗣️ Voice Commands Supported (English Priority + Multi-lingual)
 
-| Action | What to Speak (Hindi / Hinglish / English) | What DukaanSuno Does |
-| :--- | :--- | :--- |
-| **Record Credit (Udhaar)** | *"Ramesh ke account mein 280 rupaye udhaar add kar do"* | Identifies customer & amount, updates ledger, plays Soundbox chime, speaks voice confirmation, and triggers 1-tap Undo. |
-| **Check Balance** | *"Ramesh par kitna udhaar baaki hai?"* | Retrieves balance, answers through voice (*"Ramesh par kul ₹700 udhaar baaki hai"*), and highlights customer card. |
-| **Record Payment (Jama)** | *"Priya ne 200 rupaye jama kiye"* | Deducts payment, updates balance, and logs transaction. |
-| **Check Low Stock** | *"Chawal ka stock kam ho raha hai"* | Scans inventory, answers current stock level, and displays low-stock reorder warnings. |
-| **Daily Sales Summary** | *"Aaj ki total sales kitni hui?"* | Calculates today's cash collections, voice credit, and total daily turnover. |
-| **Ambiguity / Noise Safety** | *(Muffled or noisy speech)* | Detects unclear intent and prompts: *"Maaf kijiye, awaaz saaf nahi aayi. Kripya dobara boliye."* |
+| Action | Primary Voice Command (English) | Regional Alternative (Hindi / Hinglish) | What DukaanSuno Does |
+| :--- | :--- | :--- | :--- |
+| **Record Credit (Udhaar)** | *"Add 280 rupees credit to Ramesh's account"* | *"Ramesh ke account mein 280 rupaye udhaar add kar do"* | Identifies customer & amount, updates ledger, plays Soundbox chime, speaks voice confirmation, and triggers 1-tap Undo. |
+| **Check Balance** | *"How much balance does Ramesh owe?"* | *"Ramesh par kitna udhaar baaki hai?"* | Retrieves balance, answers through voice (*"Ramesh's current balance is ₹700"*), and highlights customer card. |
+| **Record Payment (Jama)** | *"Priya paid 200 rupees"* | *"Priya ne 200 rupaye jama kiye"* | Deducts payment, updates balance, and logs transaction. |
+| **Check Low Stock** | *"Rice stock is running low"* | *"Chawal ka stock kam ho raha hai"* | Scans inventory, answers current stock level, and displays low-stock reorder warnings. |
+| **Daily Sales Summary** | *"What are today's total sales?"* | *"Aaj ki total sales kitni hui?"* | Calculates today's cash collections, voice credit, and total daily turnover. |
+| **Ambiguity / Noise Safety** | *(Muffled or noisy speech)* | *(Muffled or noisy speech)* | Detects unclear intent and prompts: *"Could not catch that clearly. Please come closer to the mic and speak again."* |
 
 ---
 
 ## 💡 Quick Evaluator Mode (One-Click Testing)
 If evaluating in a noisy room or on a browser without microphone permissions, click any of the **Quick Voice Sample Chips** directly under the microphone on the screen:
-- 📝 *"Ramesh ke account mein 280 rupaye udhaar add kar do"*
+
+**Top Priority English Chips:**
+- 📝 *"Add ₹280 credit to Ramesh's account"*
+- 🔍 *"How much balance does Ramesh owe?"*
+- 📊 *"What are today's total sales?"*
+- 🌾 *"Rice stock is running low"*
+- 💵 *"Priya paid 200 rupees"*
+- 📦 *"How much wheat flour is in stock?"*
+
+**Multi-Lingual / Hindi Secondary Chips:**
+- 🇮🇳 *"Ramesh ke account mein ₹280 udhaar add kar do"*
 - 🔍 *"Ramesh par kitna udhaar baaki hai?"*
-- 📊 *"Aaj ki total sales kitni hui?"*
-- 🌾 *"Chawal ka stock kam ho raha hai"*
-- 💵 *"Priya ne 200 rupaye jama kiye"*
+- 📈 *"Aaj ki total sales kitni hui?"*
 
 ---
 
@@ -83,11 +91,12 @@ dukaansuno/
 ├── nlp.js                  # 100% offline Bharat NLU parser with Hindi number word translation
 ├── soundbox.js             # Web Audio API chime generator + SpeechSynthesis readback
 ├── app.js                  # Application state, 1-tap Undo logic, WhatsApp reminder integration
-├── server.js               # Lightweight Node.js Express API & static server
+├── main.py                 # Python FastAPI backend & static file server
+├── requirements.txt        # Python dependencies (FastAPI, Uvicorn, Pydantic)
 ├── data/
 │   ├── customers.json      # Seed Kirana customer ledger (Ramesh, Suresh, Priya, Sunita, etc.)
 │   └── inventory.json      # Kirana inventory items with threshold stock tracking
-├── Dockerfile              # Production Node Alpine container
+├── Dockerfile              # Production Python 3.11 container
 ├── docker-compose.yml      # Single command deployment
 ├── pitch-deck/
 │   ├── pitch-deck.html     # Beautiful printable presentation deck (Ctrl+P -> Save as PDF)

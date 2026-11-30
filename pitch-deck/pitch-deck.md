@@ -44,14 +44,15 @@ DukaanSuno is an ambient, voice-first Kirana assistant:
 
 ## Slide 4: Dependencies, Cost & Fallback Resilience
 ### What it depends on:
-1. **Speech Recognition (STT):** Built-in native browser Web Speech API (zero cost, zero keys, on-device native models in Android Chrome) with fallback to Whisper / Bhashini / regional models.
-2. **NLU Intent Engine:** Handcrafted, offline Bharat rule-based NLP parser designed specifically for Indian counter slang, number words (*"do sau assi"*, *"panch sau"*), and code-mixed speech. Optional Gemini API fallback for ambiguous phrasing.
+1. **Speech Recognition (STT):** **WhisperFlow Cloud Engine** for high-precision background noise rejection in busy Indian bazaar environments, coupled with native browser **Web Speech API** for zero-cost, zero-latency edge fallback.
+2. **NLU Intent Engine:** Handcrafted, offline Bharat rule-based NLP parser designed specifically for Indian counter slang, number words (*"do sau assi"*, *"panch sau"*), and code-mixed speech.
 3. **Audio Synthesis (TTS):** Browser SpeechSynthesis API + Web Audio API synthesizer for the Soundbox chime. 100% free and zero cloud dependencies.
 
 ### What happens if services get costly or stop working?
-- **Zero API Dependency Barrier:** The core product does NOT require OpenAI, Google Cloud, or third-party paid APIs to operate. If cloud APIs go down or become prohibitively expensive, DukaanSuno continues running 100% offline on the shopkeeper's browser.
+- **Zero API Dependency Barrier & Instant Fallback:** If WhisperFlow or cloud connectivity faces downtime, latency, or becomes costly, DukaanSuno seamlessly falls back to on-device Web Speech STT and client-side NLU. Counter sales are NEVER interrupted.
+- **Zero Secret Key Guarantee:** The entire application runs 100% out-of-the-box (`docker-compose up`) without demanding API keys from evaluators.
+- **Unit Economics:** Because edge processing runs locally, the inference cost per transaction for small shops is **₹0.00**.
 - **Network Resilience:** The local SQLite / IndexedDB architecture caches transactions locally and syncs when connectivity returns. Small shops often face spotty 4G; DukaanSuno never blocks counter sales.
-- **Unit Economics:** Because the core voice flow uses edge browser speech and client-side NLU, inference cost per transaction is **₹0.00**.
 
 ---
 
@@ -61,13 +62,13 @@ DukaanSuno is an ambient, voice-first Kirana assistant:
 - Distributor incentive: Shopkeepers with better udhaar recovery place faster wholesale restocking orders.
 - Pilot with 50 shops in 1 cluster; measure voice command frequency and daily time saved.
 
-### Phase 2: Community Word-of-Mouth & Soundbox Chime (Months 4–8)
+### Phase 2: Soundbox Virality (Months 4–6)
 - The loud, recognizable DukaanSuno Soundbox chime acts as free viral advertising inside every shop. Customers hearing the voice confirmation ask the shopkeeper about the app.
-- 1-click WhatsApp payment reminders with UPI QR links encourage customers to clear dues, driving viral awareness to adjacent store owners.
+- 1-click WhatsApp payment links with UPI QR links encourage customers to clear dues, driving viral awareness to adjacent store owners.
 
-### Phase 3: Regional Expansion & Voice Reminders (Months 9–18)
-- Expand to South Indian language clusters (Telugu, Tamil, Kannada).
-- Introduce automated vernacular voice calls to customers with >30 days pending credit.
+### Phase 3: Scale & Monetization (Months 7–10)
+- Expand across Telugu, Tamil, and Kannada states.
+- Monetize via distributor restock credit facilitation & supplier analytics.
 
 ---
 

@@ -1,19 +1,19 @@
-FROM node:20-alpine
+FROM python:3.11-slim
 
 WORKDIR /app
 
-# Install dependencies
-COPY package*.json ./
-RUN npm install --production
+# Install Python dependencies
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
 
-# Copy application files
+# Copy all application files (frontend and backend)
 COPY . .
 
 # Expose web & API port
 EXPOSE 3000
 
 ENV PORT=3000
-ENV NODE_ENV=production
+ENV PYTHONUNBUFFERED=1
 
 # Run with zero secret keys required out of the box
-CMD ["node", "server.js"]
+CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "3000"]

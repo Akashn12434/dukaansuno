@@ -6,7 +6,7 @@
 document.addEventListener('DOMContentLoaded', () => {
   const AppState = {
     shopName: 'Sharma Kirana Store',
-    language: 'hi-IN',
+    language: 'en-IN',
     customers: [],
     inventory: [],
     recentTransactions: [],
@@ -48,12 +48,11 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function loadPreferences() {
-    const savedLang = localStorage.getItem('dukaansuno_lang');
-    if (savedLang) {
-      AppState.language = savedLang;
-      if (languageSelect) languageSelect.value = savedLang;
-      window.speechController.setLanguage(savedLang);
-    }
+    const savedLang = localStorage.getItem('dukaansuno_lang') || 'en-IN';
+    AppState.language = savedLang;
+    if (languageSelect) languageSelect.value = savedLang;
+    if (window.speechController) window.speechController.setLanguage(savedLang);
+    if (window.soundbox) window.soundbox.selectedLanguage = savedLang;
 
     const savedShop = localStorage.getItem('dukaansuno_shop');
     if (savedShop) {
@@ -257,6 +256,22 @@ document.addEventListener('DOMContentLoaded', () => {
         handleDailySummary();
         break;
 
+      case 'GREETING':
+        handleGreeting();
+        break;
+
+      case 'IDENTITY':
+        handleIdentity();
+        break;
+
+      case 'HELP':
+        handleHelp();
+        break;
+
+      case 'OUT_OF_SCOPE':
+        handleOutOfScope(rawText);
+        break;
+
       case 'UNCLEAR':
       default:
         handleUnclearSpeech(rawText);
@@ -333,7 +348,10 @@ document.addEventListener('DOMContentLoaded', () => {
    */
   function handleCheckBalance(customerName) {
     if (!customerName) {
-      window.soundbox.speak('Kripya customer ka naam bataiye.', AppState.language);
+      const promptMsg = AppState.language.startsWith('hi') 
+        ? 'Kripya customer ka naam bataiye.' 
+        : 'Please tell me the customer name.';
+      window.soundbox.speak(promptMsg, AppState.language);
       return;
     }
 
@@ -345,7 +363,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (customer) {
       let voiceMsg = '';
-      if (AppState.language.startsWith('hi')) {
+      if (AppState.language.startsWith('en')) {
+        voiceMsg = `${customer.name}'s current balance is ₹${customer.balance}.`;
+      } else if (AppState.language.startsWith('hi')) {
         voiceMsg = `${customer.name} par kul ₹${customer.balance} udhaar baaki hai.`;
       } else if (AppState.language.startsWith('te')) {
         voiceMsg = `${customer.name} ku ₹${customer.balance} appu baaki undi.`;
@@ -359,13 +379,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
       window.soundbox.playChime('success');
       window.soundbox.speak(voiceMsg, AppState.language);
-      showToast(`👤 ${customer.name}: ₹${customer.balance} Udhaar`);
+      showToast(`👤 ${customer.name}: ₹${customer.balance} Balance`);
       
       // Switch to khata tab and highlight customer card
       switchTab('khata');
       highlightCustomerCard(customer.id);
     } else {
-      const msg = `Customer "${customerName}" khate mein nahi mila.`;
+      const msg = AppState.language.startsWith('hi')
+        ? `Customer "${customerName}" khate mein nahi mila.`
+        : `Customer "${customerName}" was not found in the customer ledger.`;
       window.soundbox.playChime('alert');
       window.soundbox.speak(msg, AppState.language);
       showToast(msg, 'warning');
@@ -386,11 +408,20 @@ document.addEventListener('DOMContentLoaded', () => {
       );
 
       if (item) {
+        const spokenName = item.keywords[0].charAt(0).toUpperCase() + item.keywords[0].slice(1);
         let msg = '';
-        if (AppState.language.startsWith('hi')) {
-          msg = `${item.name} ka stock ${item.stock} ${item.unit} bacha hai. ${item.stock <= item.threshold ? 'Stock kam hai, order karein.' : 'Stock theek hai.'}`;
+        if (AppState.language.startsWith('en')) {
+          msg = `${spokenName} has ${item.stock} ${item.unit} in stock. ${item.stock <= item.threshold ? 'Low stock alert, please restock.' : 'Stock is sufficient.'}`;
+        } else if (AppState.language.startsWith('hi')) {
+          msg = `${spokenName} ka stock ${item.stock} ${item.unit} bacha hai. ${item.stock <= item.threshold ? 'Stock kam hai, jaldi order karein.' : 'Stock theek hai.'}`;
+        } else if (AppState.language.startsWith('te')) {
+          msg = `${spokenName} stock ${item.stock} ${item.unit} undi. ${item.stock <= item.threshold ? 'Stock thakkuva, order cheyandi.' : 'Stock saripo undi.'}`;
+        } else if (AppState.language.startsWith('ta')) {
+          msg = `${spokenName} stock ${item.stock} ${item.unit} irukku. ${item.stock <= item.threshold ? 'Stock kuraivaga irukku, order pannungal.' : 'Stock pothum.'}`;
+        } else if (AppState.language.startsWith('kn')) {
+          msg = `${spokenName} stock ${item.stock} ${item.unit} ide. ${item.stock <= item.threshold ? 'Stock kammi ide, order maadi.' : 'Stock sariyagi ide.'}`;
         } else {
-          msg = `${item.name} has ${item.stock} ${item.unit} in stock. ${item.stock <= item.threshold ? 'Low stock alert, please restock.' : 'Stock is sufficient.'}`;
+          msg = `${spokenName} has ${item.stock} ${item.unit} in stock. ${item.stock <= item.threshold ? 'Low stock alert, please restock.' : 'Stock is sufficient.'}`;
         }
         window.soundbox.playChime(item.stock <= item.threshold ? 'alert' : 'success');
         window.soundbox.speak(msg, AppState.language);
@@ -400,11 +431,24 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // General low stock check
+    const itemDetails = lowStock.map(i => {
+      const spokenName = i.keywords[0].charAt(0).toUpperCase() + i.keywords[0].slice(1);
+      return `${spokenName}: ${i.stock} ${i.unit}`;
+    });
+
     let speechMsg = '';
-    if (AppState.language.startsWith('hi')) {
-      speechMsg = `Dukaan mein ${lowStock.length} items ka stock kam ho raha hai: ${lowStock.map(i => i.name.split(' ')[0]).join(', ')}.`;
+    if (AppState.language.startsWith('en')) {
+      speechMsg = `There are ${lowStock.length} items low on stock: ${itemDetails.join(', ')}.`;
+    } else if (AppState.language.startsWith('hi')) {
+      speechMsg = `Dukaan mein ${lowStock.length} cheezon ka stock kam hai: ${itemDetails.join(', ')}.`;
+    } else if (AppState.language.startsWith('te')) {
+      speechMsg = `Dukaanam lo ${lowStock.length} vastuvula stock thakkuva: ${itemDetails.join(', ')}.`;
+    } else if (AppState.language.startsWith('ta')) {
+      speechMsg = `Kadaiyil ${lowStock.length} porutkal stock kuraivaga irukku: ${itemDetails.join(', ')}.`;
+    } else if (AppState.language.startsWith('kn')) {
+      speechMsg = `Angadiyalli ${lowStock.length} vasthugala stock kammi ide: ${itemDetails.join(', ')}.`;
     } else {
-      speechMsg = `There are ${lowStock.length} low stock items: ${lowStock.map(i => i.name.split(' ')[0]).join(', ')}.`;
+      speechMsg = `There are ${lowStock.length} low stock items: ${itemDetails.join(', ')}.`;
     }
 
     window.soundbox.playChime('alert');
@@ -419,34 +463,134 @@ document.addEventListener('DOMContentLoaded', () => {
     switchTab('sales');
     let summaryMsg = '';
 
-    if (AppState.language.startsWith('hi')) {
+    if (AppState.language.startsWith('en')) {
+      summaryMsg = `Today's total sales is ₹${AppState.metrics.totalSales}. Cash collected is ₹${AppState.metrics.cashCollected}, and credit given is ₹${AppState.metrics.creditGiven}.`;
+    } else if (AppState.language.startsWith('hi')) {
       summaryMsg = `Aaj ki total sales ₹${AppState.metrics.totalSales} hui hai. Cash mila ₹${AppState.metrics.cashCollected}, aur ₹${AppState.metrics.creditGiven} ka udhaar diya gaya.`;
     } else if (AppState.language.startsWith('te')) {
       summaryMsg = `Ee roju mottham ammakalu ₹${AppState.metrics.totalSales}. Cash ₹${AppState.metrics.cashCollected}, Credit ₹${AppState.metrics.creditGiven}.`;
     } else {
-      summaryMsg = `Today's total sales is ₹${AppState.metrics.totalSales}. Cash collected is ₹${AppState.metrics.cashCollected}, and udhaar given is ₹${AppState.metrics.creditGiven}.`;
+      summaryMsg = `Today's total sales is ₹${AppState.metrics.totalSales}. Cash collected is ₹${AppState.metrics.cashCollected}, and credit given is ₹${AppState.metrics.creditGiven}.`;
     }
 
     window.soundbox.playChime('success');
     window.soundbox.speak(summaryMsg, AppState.language);
-    showToast(`📊 Today Sales: ₹${AppState.metrics.totalSales} | Udhaar: ₹${AppState.metrics.creditGiven}`);
+    showToast(`📊 Today Sales: ₹${AppState.metrics.totalSales} | Credit: ₹${AppState.metrics.creditGiven}`);
   }
 
   /**
-   * Unclear speech handler with noise safety protection
+   * Greeting handler - friendly welcome
+   */
+  function handleGreeting() {
+    let msg = '';
+    if (AppState.language.startsWith('en')) {
+      msg = 'Hello! I am DukaanSuno, your voice-first shop assistant. You can speak to record credit, check customer balances, or track inventory.';
+    } else if (AppState.language.startsWith('hi')) {
+      msg = 'Namaste! Main DukaanSuno hoon, aapki dukaan ka voice assistant. Boliye, kya karna hai? Udhaar likhna hai, balance check karna hai, ya stock dekhna hai?';
+    } else if (AppState.language.startsWith('te')) {
+      msg = 'Namaskaram! Nenu DukaanSuno, mee dukaanam yokka voice assistant. Cheppandi, emi cheyali?';
+    } else if (AppState.language.startsWith('ta')) {
+      msg = 'Vanakkam! Naan DukaanSuno, ungal kadai-yin voice assistant. Sollungal, enna seiya vendumm?';
+    } else if (AppState.language.startsWith('kn')) {
+      msg = 'Namaskara! Naanu DukaanSuno, nimma angadi-ya voice assistant. Heli, enu maadabeku?';
+    } else {
+      msg = 'Hello! I am DukaanSuno, your voice assistant. You can record credit, check balance, or check stock.';
+    }
+
+    window.soundbox.playChime('success');
+    window.soundbox.speak(msg, AppState.language);
+    showToast(`👋 ${msg}`);
+  }
+
+  /**
+   * Identity handler - "what is your name", "who are you"
+   */
+  function handleIdentity() {
+    let msg = '';
+    if (AppState.language.startsWith('en')) {
+      msg = 'My name is DukaanSuno. I am your shop\'s smart voice assistant. You can speak to record credit, check balances, track inventory, and get daily sales summaries. All by voice!';
+    } else if (AppState.language.startsWith('hi')) {
+      msg = 'Mera naam DukaanSuno hai. Main aapki dukaan ka smart voice assistant hoon. Aap bol kar udhaar likh sakte hain, balance check kar sakte hain, aur stock dekh sakte hain. Sab kuch awaaz se!';
+    } else if (AppState.language.startsWith('te')) {
+      msg = 'Naa peru DukaanSuno. Nenu mee dukaanam yokka smart voice assistant ni. Meeru maatladite, appu, balance, stock anni check cheyachu.';
+    } else if (AppState.language.startsWith('ta')) {
+      msg = 'En peyar DukaanSuno. Naan ungal kadai-yin smart voice assistant. Pesungal, udhaar, balance, stock ellam paarkalam.';
+    } else if (AppState.language.startsWith('kn')) {
+      msg = 'Nanna hesaru DukaanSuno. Naanu nimma angadi-ya smart voice assistant. Maatnadiri, udhaar, balance, stock ella nodabahududu.';
+    } else {
+      msg = 'My name is DukaanSuno. I am your shop\'s smart voice assistant. You can speak to record credit, check balances, track inventory, and get daily sales summaries. All by voice!';
+    }
+
+    window.soundbox.playChime('success');
+    window.soundbox.speak(msg, AppState.language);
+    showToast(`🤖 DukaanSuno - Voice Assistant`);
+  }
+
+  /**
+   * Help handler - lists what DukaanSuno can do
+   */
+  function handleHelp() {
+    let msg = '';
+    if (AppState.language.startsWith('en')) {
+      msg = 'Here is what I can do: One: Record credit, say "Add 280 credit to Ramesh". Two: Check balance, say "How much balance does Ramesh owe?". Three: Record payment, say "Priya paid 200". Four: Check stock, say "Rice stock". Five: Daily sales summary, say "What are today\'s sales?".';
+    } else if (AppState.language.startsWith('hi')) {
+      msg = 'Main yeh sab kar sakta hoon. Ek: Udhaar likhna, boliye Ramesh ko 280 rupaye udhaar. Do: Balance check, boliye Ramesh par kitna baaki hai. Teen: Payment record, boliye Priya ne 200 rupaye diye. Chaar: Stock check, boliye chawal ka stock batao. Paanch: Daily sales, boliye aaj ki sales kitni hui.';
+    } else if (AppState.language.startsWith('te')) {
+      msg = 'Nenu ivi cheyagalanu. Okati: Appu raayandi. Rendu: Balance choodandi. Moodu: Payment record cheyandi. Naalugu: Stock choodandi. Aidu: Daily sales choodandi.';
+    } else if (AppState.language.startsWith('ta')) {
+      msg = 'Naan ithai ellam seiya mudiyum. Ondru: Udhaar ezhuthungal. Irandu: Balance paarkka sollungal. Moondru: Payment pathivum. Naangu: Stock paarkka. Ainthu: Daily sales paarkka.';
+    } else if (AppState.language.startsWith('kn')) {
+      msg = 'Naanu ivella maadabahudu. Ondu: Udhaar bareyiri. Eradu: Balance nodiri. Mooru: Payment record. Naalku: Stock nodiri. Aidu: Daily sales nodiri.';
+    } else {
+      msg = 'Here is what I can do: One: Record credit. Two: Check balance. Three: Record payment. Four: Check stock. Five: Daily sales summary.';
+    }
+
+    window.soundbox.playChime('success');
+    window.soundbox.speak(msg, AppState.language);
+    showToast(`💡 DukaanSuno voice guide active`);
+  }
+
+  /**
+   * Out-of-scope handler - recognized speech but not a shop command
+   */
+  function handleOutOfScope(rawText) {
+    let msg = '';
+    if (AppState.language.startsWith('en')) {
+      msg = `I heard you say "${rawText}". I can't help with that, but I can manage your shop! Try saying "Add 280 credit to Ramesh" or "What are today's sales?".`;
+    } else if (AppState.language.startsWith('hi')) {
+      msg = `Aapne kaha "${rawText}". Yeh kaam main abhi nahi kar sakta. Main dukaan ka assistant hoon. Boliye: udhaar likho, balance batao, stock dekho, ya aaj ki sales batao.`;
+    } else if (AppState.language.startsWith('te')) {
+      msg = `Meeru cheppindi naaku artham ayyindi, kaani idi naa panilo ledu. Nenu dukaanam assistant ni. Appu, balance, stock leda sales gurinchi adagandi.`;
+    } else if (AppState.language.startsWith('ta')) {
+      msg = `Neenga sonna puriyidhu, aanaa idhu en velaikku appaarapadam. Naan kadai assistant. Udhaar, balance, stock illana sales pathi keelungal.`;
+    } else if (AppState.language.startsWith('kn')) {
+      msg = `Neevu heldiddu nanage arthaayithu, aadare idu nanna kelasa alla. Naanu angadi assistant. Udhaar, balance, stock athava sales bagge keliri.`;
+    } else {
+      msg = `I heard you say "${rawText}". I can't help with that, but I can manage your shop! Try saying "Add 280 credit to Ramesh" or "What are today's sales?".`;
+    }
+
+    window.soundbox.playChime('alert');
+    window.soundbox.speak(msg, AppState.language);
+    showToast(`💬 Out of scope — try a shop command`, 'warning');
+  }
+
+  /**
+   * Unclear speech handler - truly noisy / too short / garbled audio
    */
   function handleUnclearSpeech(rawText) {
     let msg = '';
-    if (AppState.language.startsWith('hi')) {
-      msg = 'Maaf kijiye, awaaz saaf nahi aayi. Kripya dobara boliye.';
+    if (AppState.language.startsWith('en')) {
+      msg = 'Could not catch that clearly. Please speak closer to the microphone and try again.';
+    } else if (AppState.language.startsWith('hi')) {
+      msg = 'Awaaz saaf nahi aayi. Kripya mic ke paas aa kar dobara boliye.';
     } else if (AppState.language.startsWith('te')) {
-      msg = 'Kshaminchandi, spashtamga vinapadaledu. Marosari cheppandi.';
+      msg = 'Spashtamga vinapadaledu. Mic daggaraki vachi marosari cheppandi.';
     } else if (AppState.language.startsWith('ta')) {
-      msg = 'Mannikkavum, thelivaga ketkavillai. Meendum sollungal.';
+      msg = 'Thelivaga ketkavillai. Mic pakathil vandhu meendum sollungal.';
     } else if (AppState.language.startsWith('kn')) {
-      msg = 'Kshamisi, spashtavagi kelisilla. Innomme heli.';
+      msg = 'Spashtavagi kelisilla. Mic hathira bandu innomme heli.';
     } else {
-      msg = "Sorry, I couldn't hear that clearly. Could you please repeat?";
+      msg = 'Could not catch that clearly. Please come closer to the mic and try again.';
     }
 
     window.soundbox.playChime('alert');
@@ -706,7 +850,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!customersListEl) return;
 
     if (AppState.customers.length === 0) {
-      customersListEl.innerHTML = '<div class="empty-state">No customers registered yet. Speak "Ramesh 280 udhaar" to start!</div>';
+      customersListEl.innerHTML = '<div class="empty-state">No customers registered yet. Speak "Add 280 credit to Ramesh" to start!</div>';
       return;
     }
 
@@ -725,24 +869,24 @@ document.addEventListener('DOMContentLoaded', () => {
               </div>
             </div>
             <div class="customer-balance-box">
-              <span class="balance-label">${hasDebt ? 'Udhaar Baaki' : 'Cleared'}</span>
+              <span class="balance-label">${hasDebt ? 'Balance Due' : 'Cleared'}</span>
               <span class="balance-amount ${hasDebt ? 'text-red' : 'text-green'}">₹${c.balance.toLocaleString('en-IN')}</span>
             </div>
           </div>
 
           ${lastTx ? `
             <div class="customer-last-tx">
-              <span class="tx-badge ${lastTx.type}">${lastTx.type === 'credit' ? '+ Udhaar' : '- Jama'} ₹${lastTx.amount}</span>
+              <span class="tx-badge ${lastTx.type}">${lastTx.type === 'credit' ? '+ Credit' : '- Payment'} ₹${lastTx.amount}</span>
               <span class="tx-time">${formatTime(lastTx.timestamp)}</span>
             </div>
           ` : ''}
 
           <div class="customer-actions">
-            <button class="action-pill-btn voice-prompt-btn" onclick="window.speechController.simulateSpeech('${c.name} par kitna udhaar baaki hai?')">
+            <button class="action-pill-btn voice-prompt-btn" onclick="window.speechController.simulateSpeech('How much balance does ${c.name} owe?')">
               🎙️ Check Balance
             </button>
-            <button class="action-pill-btn voice-prompt-btn" onclick="window.speechController.simulateSpeech('${c.name} ke account mein 100 udhaar add kar do')">
-              🎙️ +₹100 Udhaar
+            <button class="action-pill-btn voice-prompt-btn" onclick="window.speechController.simulateSpeech('Add 100 rupees credit to ${c.name}')">
+              🎙️ +₹100 Credit
             </button>
             <button class="action-pill-btn whatsapp-reminder-btn" onclick="window.sendReminder('${c.name}', '${c.phone}', ${c.balance})">
               💬 Remind
@@ -781,7 +925,7 @@ document.addEventListener('DOMContentLoaded', () => {
           </div>
 
           <div class="inv-actions">
-            <button class="action-pill-btn voice-prompt-btn" onclick="window.speechController.simulateSpeech('${item.keywords[0]} ka stock kitna hai?')">
+            <button class="action-pill-btn voice-prompt-btn" onclick="window.speechController.simulateSpeech('How much ${item.keywords[0]} is in stock?')">
               🎙️ Ask Stock
             </button>
             <button class="action-pill-btn restock-btn" onclick="window.quickRestock('${item.id}', 10)">
@@ -800,22 +944,22 @@ document.addEventListener('DOMContentLoaded', () => {
     salesBreakdownEl.innerHTML = `
       <div class="sales-summary-grid">
         <div class="summary-box">
-          <span class="sum-title">Total Sales (कुल बिक्री)</span>
+          <span class="sum-title">Total Sales (Today)</span>
           <span class="sum-val highlight">₹${AppState.metrics.totalSales.toLocaleString('en-IN')}</span>
           <span class="sum-desc">All cash & credit orders today</span>
         </div>
         <div class="summary-box">
-          <span class="sum-title">Cash in Hand (नकद)</span>
+          <span class="sum-title">Cash Collected</span>
           <span class="sum-val text-green">₹${AppState.metrics.cashCollected.toLocaleString('en-IN')}</span>
           <span class="sum-desc">Immediate counter cash & UPI</span>
         </div>
         <div class="summary-box">
-          <span class="sum-title">New Credit Given (आज का उधार)</span>
+          <span class="sum-title">Credit Given (Udhaar)</span>
           <span class="sum-val text-orange">₹${AppState.metrics.creditGiven.toLocaleString('en-IN')}</span>
-          <span class="sum-desc">Total new udhaar logged via voice</span>
+          <span class="sum-desc">Total new voice credit logged today</span>
         </div>
         <div class="summary-box">
-          <span class="sum-title">Total Outstanding (दुकान का कुल बकाया)</span>
+          <span class="sum-title">Total Outstanding Balance</span>
           <span class="sum-val text-red">₹${AppState.metrics.totalOutstanding.toLocaleString('en-IN')}</span>
           <span class="sum-desc">Across ${AppState.customers.filter(c => c.balance > 0).length} regular customers</span>
         </div>
@@ -839,7 +983,7 @@ document.addEventListener('DOMContentLoaded', () => {
       alert(`${name} has zero outstanding balance!`);
       return;
     }
-    const message = `Namaste ${name} ji, ${AppState.shopName} se aapka ₹${balance} udhaar baaki hai. Kripya UPI ya dukan par aakar bhugtan karein. Dhanyawad!`;
+    const message = `Hello ${name}, this is a gentle reminder from ${AppState.shopName} regarding your outstanding balance of ₹${balance}. Please pay via UPI or at the shop. Thank you!`;
     const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(message)}`;
     
     if (confirm(`Send WhatsApp Payment Reminder to ${name}?\n\nMessage:\n"${message}"`)) {
@@ -855,7 +999,10 @@ document.addEventListener('DOMContentLoaded', () => {
       renderInventory();
       renderKPIs();
       window.soundbox.playChime('success');
-      window.soundbox.speak(`${item.name} mein ${amountToAdd} ${item.unit} stock add ho gaya.`, AppState.language);
+      const restockMsg = AppState.language.startsWith('hi') 
+        ? `${item.name} mein ${amountToAdd} ${item.unit} stock add ho gaya.` 
+        : `Added ${amountToAdd} ${item.unit} to ${item.name} stock.`;
+      window.soundbox.speak(restockMsg, AppState.language);
       showToast(`Restocked ${item.name} (+${amountToAdd} ${item.unit})`);
     }
   };

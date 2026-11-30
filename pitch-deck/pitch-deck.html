@@ -1,21 +1,26 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <title>DukaanSuno - Pitch Deck (Build for Bharat Round 2)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
   <style>
     @page {
       size: A4 landscape;
       margin: 0;
     }
+
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
     }
+
     body {
       font-family: 'Plus Jakarta Sans', sans-serif;
       background: #090d16;
@@ -24,6 +29,7 @@
       -webkit-print-color-adjust: exact;
       print-color-adjust: exact;
     }
+
     .print-bar {
       background: #1e1b4b;
       padding: 12px 24px;
@@ -35,6 +41,7 @@
       z-index: 999;
       border-bottom: 1px solid #3730a3;
     }
+
     .print-btn {
       background: #ff6b00;
       color: white;
@@ -45,6 +52,7 @@
       cursor: pointer;
       font-size: 14px;
     }
+
     .slide {
       width: 100vw;
       min-height: 100vh;
@@ -56,15 +64,17 @@
       page-break-after: always;
       position: relative;
       background: radial-gradient(circle at 10% 10%, rgba(255, 107, 0, 0.08) 0%, transparent 40%),
-                  radial-gradient(circle at 90% 90%, rgba(99, 102, 241, 0.08) 0%, transparent 40%),
-                  #0a0e1a;
+        radial-gradient(circle at 90% 90%, rgba(99, 102, 241, 0.08) 0%, transparent 40%),
+        #0a0e1a;
     }
+
     .slide-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
       margin-bottom: 30px;
     }
+
     .slide-tag {
       font-size: 13px;
       font-weight: 800;
@@ -72,11 +82,13 @@
       color: #ff8533;
       text-transform: uppercase;
     }
+
     .slide-num {
       font-size: 14px;
       color: #64748b;
       font-weight: 600;
     }
+
     .slide-title {
       font-family: 'Outfit', sans-serif;
       font-size: 38px;
@@ -85,30 +97,35 @@
       margin-bottom: 20px;
       letter-spacing: -0.5px;
     }
+
     .lead-text {
       font-size: 19px;
       color: #94a3b8;
       max-width: 850px;
       margin-bottom: 25px;
     }
+
     .grid-2 {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 30px;
       flex: 1;
     }
+
     .grid-3 {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 24px;
       flex: 1;
     }
+
     .card {
       background: rgba(255, 255, 255, 0.03);
       border: 1px solid rgba(255, 255, 255, 0.08);
       border-radius: 16px;
       padding: 24px 28px;
     }
+
     .card-title {
       font-family: 'Outfit', sans-serif;
       font-size: 20px;
@@ -116,18 +133,30 @@
       color: #ff8533;
       margin-bottom: 12px;
     }
-    .card-title.blue { color: #818cf8; }
-    .card-title.green { color: #34d399; }
-    .card-title.cyan { color: #38bdf8; }
+
+    .card-title.blue {
+      color: #818cf8;
+    }
+
+    .card-title.green {
+      color: #34d399;
+    }
+
+    .card-title.cyan {
+      color: #38bdf8;
+    }
+
     .card ul {
       list-style-position: inside;
       color: #cbd5e1;
       font-size: 15px;
     }
+
     .card li {
       margin-bottom: 10px;
       line-height: 1.45;
     }
+
     .stat-number {
       font-family: 'Outfit', sans-serif;
       font-size: 46px;
@@ -135,6 +164,7 @@
       color: #ffffff;
       margin-bottom: 5px;
     }
+
     .stat-label {
       font-size: 14px;
       color: #94a3b8;
@@ -142,6 +172,7 @@
       text-transform: uppercase;
       letter-spacing: 0.5px;
     }
+
     .slide-footer {
       display: flex;
       justify-content: space-between;
@@ -151,8 +182,12 @@
       color: #64748b;
       margin-top: 30px;
     }
+
     @media print {
-      .print-bar { display: none; }
+      .print-bar {
+        display: none;
+      }
+
       .slide {
         width: 100%;
         height: 100vh;
@@ -162,6 +197,7 @@
     }
   </style>
 </head>
+
 <body>
 
   <div class="print-bar">
@@ -182,7 +218,8 @@
         A Voice-First Business & Udhaar Assistant for India's 15 Million Small Shops
       </p>
       <p class="lead-text">
-        Replacing the manual paper ledger and counter chaos with natural, hands-free voice commands in regional Indian languages.
+        Replacing the manual paper ledger and counter chaos with natural, hands-free voice commands in regional Indian
+        languages.
       </p>
     </div>
     <div class="grid-3" style="flex: none; margin-top: 20px;">
@@ -214,24 +251,31 @@
     <div>
       <h2 class="slide-title">Kirana Counters Can't Type While Hands Are Full</h2>
       <p class="lead-text">
-        India's small shopkeepers juggle customer queues, weighing goods, packing bags, and handling cash simultaneously.
+        India's small shopkeepers juggle customer queues, weighing goods, packing bags, and handling cash
+        simultaneously.
       </p>
     </div>
     <div class="grid-2">
       <div class="card">
         <div class="card-title">The Real Counter Problem</div>
         <ul>
-          <li><strong>Hands are constantly occupied:</strong> Shopkeepers are scooping rice, weighing pulses, or holding bills when transactions happen.</li>
-          <li><strong>Paper notebooks fail:</strong> Scribing credit in rough diaries leads to forgotten entries, calculation mistakes, and month-end arguments with regular buyers.</li>
-          <li><strong>Typing apps are rejected:</strong> Existing accounting apps require typing in English keyboards, opening deep menus, and selecting dropdowns—too slow for a busy queue.</li>
+          <li><strong>Hands are constantly occupied:</strong> Shopkeepers are scooping rice, weighing pulses, or holding
+            bills when transactions happen.</li>
+          <li><strong>Paper notebooks fail:</strong> Scribing credit in rough diaries leads to forgotten entries,
+            calculation mistakes, and month-end arguments with regular buyers.</li>
+          <li><strong>Typing apps are rejected:</strong> Existing accounting apps require typing in English keyboards,
+            opening deep menus, and selecting dropdowns—too slow for a busy queue.</li>
         </ul>
       </div>
       <div class="card">
         <div class="card-title green">The DukaanSuno Solution</div>
         <ul>
-          <li><strong>Speak naturally:</strong> Shopkeeper simply says <em>"Ramesh ke account mein 280 rupaye udhaar add kar do"</em>.</li>
-          <li><strong>Soundbox confirmation:</strong> Produces an iconic audio chime and speaks back confirmation aloud, providing instant peace of mind.</li>
-          <li><strong>Voice balance & inventory:</strong> Shopkeepers ask <em>"Ramesh par kitna udhaar baaki hai?"</em> or <em>"Chawal ka stock kitna hai?"</em> hands-free.</li>
+          <li><strong>Speak naturally:</strong> Shopkeeper simply says <em>"Ramesh ke account mein 280 rupaye udhaar add
+              kar do"</em>.</li>
+          <li><strong>Soundbox confirmation:</strong> Produces an iconic audio chime and speaks back confirmation aloud,
+            providing instant peace of mind.</li>
+          <li><strong>Voice balance & inventory:</strong> Shopkeepers ask <em>"Ramesh par kitna udhaar baaki hai?"</em>
+            or <em>"Chawal ka stock kitna hai?"</em> hands-free.</li>
           <li><strong>1-Tap Undo Safety:</strong> 12-second countdown with 1-tap undo prevents accidental entries.</li>
         </ul>
       </div>
@@ -280,7 +324,8 @@
     <div class="card" style="margin-top: 20px;">
       <div class="card-title blue" style="font-size: 17px;">User Profile & Language Inclusion</div>
       <p style="font-size: 14px; color: #cbd5e1;">
-        Solo shopkeepers aged 25–55 who communicate in Hindi, Hinglish, Telugu, Tamil, and Kannada. They avoid English keyboards but are daily users of WhatsApp audio notes and YouTube.
+        Solo shopkeepers aged 25–55 who communicate in Hindi, Hinglish, Telugu, Tamil, and Kannada. They avoid English
+        keyboards but are daily users of WhatsApp audio notes and YouTube.
       </p>
     </div>
     <div class="slide-footer">
@@ -298,25 +343,36 @@
     <div>
       <h2 class="slide-title">Built for Resilience: Zero-Cost Offline Architecture</h2>
       <p class="lead-text">
-        Kirana stores operate on thin 4–8% margins. If AI inference costs money per transaction, adoption dies immediately.
+        Kirana stores operate on thin 4–8% margins. If AI inference costs money per transaction, adoption dies
+        immediately.
       </p>
     </div>
     <div class="grid-2">
       <div class="card">
         <div class="card-title cyan">What the System Depends On</div>
         <ul>
-          <li><strong>Speech-to-Text:</strong> Native edge browser Web Speech API (runs on-device via mobile Chrome, zero API key, zero cost).</li>
-          <li><strong>NLU Engine:</strong> Handcrafted offline Bharat rule parser tuned for Indian number words (*"do sau assi"*, *"sau"*, *"hazaar"*).</li>
-          <li><strong>Soundbox Synthesis:</strong> Web Audio API parametric soundbox chime + SpeechSynthesis API (zero cloud latency).</li>
-          <li><strong>Cloud AI Fallback:</strong> Optional Gemini / Whisper API hooks for ambiguous regional phrasing.</li>
+          <li><strong>Cloud STT (High Precision):</strong> <strong>WhisperFlow Engine</strong> for deep background noise
+            suppression in busy Indian markets and multi-lingual dialect transcription.</li>
+          <li><strong>Edge STT (Zero-Key Fallback):</strong> Native browser Web Speech API (runs on-device via mobile
+            Chrome, zero API keys needed, zero latency).</li>
+          <li><strong>Bharat NLU Engine:</strong> Handcrafted offline NLP parser tuned for Indian counter slang and
+            number words (*"do sau assi"*, *"sau"*, *"hazaar"*).</li>
+          <li><strong>Soundbox Synthesis:</strong> Web Audio API parametric soundbox chime + SpeechSynthesis API
+            (instant audio feedback).</li>
         </ul>
       </div>
       <div class="card">
-        <div class="card-title green">What Happens If APIs Get Costly / Stop?</div>
+        <div class="card-title green">What Happens If Services Get Costly or Stop?</div>
         <ul>
-          <li><strong>₹0.00 Transaction Cost:</strong> Because speech recognition and parsing run client-side on the device, server inference cost is zero.</li>
-          <li><strong>Zero Secret Key Requirement:</strong> The app starts and runs 100% out of the box without any third-party credentials.</li>
-          <li><strong>Offline Data Resiliency:</strong> Transactions are saved in local device storage and automatically queue for sync if 4G drops.</li>
+          <li><strong>Instant Zero-Cost Fallback:</strong> If WhisperFlow/cloud services face downtime, latency, or API
+            quotas, DukaanSuno automatically falls back to the client-side Web Speech engine—counter operations never
+            stop!</li>
+          <li><strong>₹0.00 Running Cost:</strong> On-device processing ensures small shops with 4-8% profit margins are
+            never burdened with recurring AI API fees.</li>
+          <li><strong>Zero Secret Key Requirement:</strong> The app starts and runs 100% out of the box (`docker-compose
+            up`) without demanding secret keys.</li>
+          <li><strong>Offline Data Resiliency:</strong> Transactions are cached locally in SQLite/IndexedDB and sync
+            when 4G network reconnects.</li>
         </ul>
       </div>
     </div>
@@ -350,7 +406,7 @@
       </div>
       <div class="card">
         <div class="card-title blue">Phase 2: Soundbox Virality</div>
-        <p style="font-size: 14px; color: #cbd5e1; margin-bottom: 8px;"><strong>Timeline: Months 4–8</strong></p>
+        <p style="font-size: 14px; color: #cbd5e1; margin-bottom: 8px;"><strong>Timeline: Months 4–6</strong></p>
         <ul style="font-size: 13px;">
           <li>Loud voice chime announces transactions at the counter, acting as natural word-of-mouth.</li>
           <li>WhatsApp 1-click payment links with UPI QR sent to customers to clear dues.</li>
@@ -358,19 +414,21 @@
       </div>
       <div class="card">
         <div class="card-title green">Phase 3: Scale & Monetization</div>
-        <p style="font-size: 14px; color: #cbd5e1; margin-bottom: 8px;"><strong>Timeline: Months 9–18</strong></p>
+        <p style="font-size: 14px; color: #cbd5e1; margin-bottom: 8px;"><strong>Timeline: Months 7–10</strong></p>
         <ul style="font-size: 13px;">
           <li>Expand across Telugu, Tamil, and Kannada states.</li>
           <li>Monetize via distributor restock credit facilitation & supplier analytics.</li>
         </ul>
       </div>
     </div>
-    <div class="card" style="margin-top: 20px; background: rgba(16, 185, 129, 0.08); border-color: rgba(16, 185, 129, 0.3);">
+    <div class="card"
+      style="margin-top: 20px; background: rgba(16, 185, 129, 0.08); border-color: rgba(16, 185, 129, 0.3);">
       <div style="font-size: 14px; font-weight: 700; color: #34d399;">
         ✅ Hackathon Submission Checklist Complete:
       </div>
       <div style="font-size: 13px; color: #cbd5e1; margin-top: 4px;">
-        Public GitHub Repo • Dockerfile + docker-compose.yml (1-command start) • Zero secret keys required • 3-Min YouTube Demo Script • Printable PDF Pitch Deck.
+        Public GitHub Repo • Dockerfile + docker-compose.yml (1-command start) • Zero secret keys required • 3-Min
+        YouTube Demo Script • Printable PDF Pitch Deck.
       </div>
     </div>
     <div class="slide-footer">
@@ -380,4 +438,5 @@
   </section>
 
 </body>
+
 </html>
