@@ -23,9 +23,19 @@ Start the entire application with one command:
 ```bash
 docker-compose up
 ```
-
 Open your browser and navigate to:
 👉 **[http://localhost:3000](http://localhost:3000)**
+https://dukaansuno.onrender.com
+
+## 🚀 Access DukaanSuno
+
+Open your browser and navigate to:
+
+👉 **[https://dukaansuno.onrender.com](https://dukaansuno.onrender.com)**
+
+Try DukaanSuno directly without running the project locally!
+
+
 
 ---
 
